@@ -996,3 +996,24 @@ independent GPT-family fallback recommendation), pass a role per batch, or use p
 Context/options/falsifications are in the DF question file; owner answer pending.
 This question resolves role placement only; numeric/truncation/batching/compatibility guarantees
 need later decisions before any new adapter or dense storage implementation.
+
+### DF1 answer, P17 draft and showcase direction (2026-11-27)
+
+Owner answered DF1: one `Embedder` with two batch methods (paired-methods alternative, against
+the session and fallback-peer recommendation). Session drafted P17 (`embed_queries`,
+`embed_passages`, `dimensions`; symmetric encoders alias one method to the other) in the
+embedding spec. Cross-model critique: Codex `gpt-6-luna`, review
+`11c95f8fcea740fd91d1d2e5e897451a`; OpenCode failed (missing Artificial Analysis key).
+Dispositions are in the spec: three added verifications (DF4/DF5 before DF2; `ty` and
+fingerprint check of the alias, observed passing; call-site inventory, observed small).
+New questions DF4 (similarity/normalization; session and peer diverge) and DF5 (truncation,
+sub-batching; agree) are in the DF question file. P17 awaits owner approval.
+
+Owner direction (same day): rebuild a showcase of triplum capabilities comparable to an external
+hybrid-RAG demo (BM25 + dense + fusion, retrieval metrics, cited answers), starting with local
+LM Studio/Ollama models. The external repository (anuja2024/NexaGraph-2.0) has no licence, so it
+is read-only inspiration; nothing is copied. Observed locally: `lms` lists three embedding models
+(nomic-embed-text-v1.5, embeddinggemma-300m, qwen3-embedding-8b) and several chat models
+(gemma-4, gpt-oss-20b, qwen3.6); `ollama` is installed with no server running. LM Studio serves
+OpenAI-compatible `/v1/embeddings` and `/v1/chat/completions`. Scope and gate handling for the
+showcase were put to the owner; see the handoff.

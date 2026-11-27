@@ -4,6 +4,41 @@ Questions use the `DF` prefix. Process: [questions index](README.md).
 
 ## Open
 
+### DF4. Similarity function and normalization
+
+Where similarity semantics live: on the embedder, as a fixed contract (always L2-normalized),
+or in vector-index configuration. Models differ: E5/nomic expect cosine; some MS MARCO models
+were trained for dot product; Sentence Transformers records `similarity_fn_name` per model.
+
+- Session (recorded before the peer): the embedder exposes a `similarity` attribute
+  (`"cosine"` or `"dot"`) and the vector index reads it; adapters do not silently normalize.
+- Independent peer (Codex `gpt-6-luna`, review `11c95f8fcea740fd91d1d2e5e897451a`): the metric
+  belongs in vector-index configuration; the embedder returns raw output unless its model
+  requires normalization. **Divergence:** the session puts the metric with the model that
+  determines it; the peer puts it with the operation that uses it. Peer attempts: model-specific
+  similarity and normalization (handled at the search boundary in its view).
+- Owner answer pending.
+
+### DF5. Truncation, sub-batching and batch independence
+
+- Session (recorded before the peer): adapters own model-specific truncation and sub-batching
+  against provider limits; truncation behavior is configuration (enters identity). Promise
+  per-input results independent of other batch members up to numerical tolerance, not bitwise.
+- Independent peer (same review): the same split of responsibilities; leaves the tolerance open
+  until a model/provider is chosen. Peer attempts: provider sub-batching changing numerics.
+  No divergence beyond when to fix the tolerance.
+- Owner answer pending.
+
+### DF2. Vector storage and search
+
+No vector index or store capability exists. Needs Viewer-aware pre-filtering like the text index.
+
+### DF3. Fusion
+
+Fusion of several retrievers' rankings (RRF, weighted) as a block over retrieval hits.
+
+## Answered
+
 ### DF1. Real embedder and query/passage encoding
 
 `ZeroEmbedder` is a placeholder; `Embedder` has no query/passage distinction, and similarity,
@@ -28,14 +63,13 @@ select prompts or model routes, not just prepend strings. Sources: [Sentence Tra
 - Disposition: **added verification**: a future adapter must demonstrate resource sharing;
   compatibility remains explicitly unresolved before promising reusable persisted vectors.
   No replacement interface or implementation approved. Numeric/truncation/batching questions
-  remain for subsequent decisions. Owner answer pending.
-
-### DF2. Vector storage and search
-
-No vector index or store capability exists. Needs Viewer-aware pre-filtering like the text index.
-
-### DF3. Fusion
-
-Fusion of several retrievers' rankings (RRF, weighted) as a block over retrieval hits.
-
-## Answered
+  remain for subsequent decisions. 
+- **Owner answer (2026-11-27):** one interface with two encoding functions. Naive encoders
+  implement both (nearly) identically; models and providers that support roles use the extra
+  options fully. Implementations that do not follow the interface have other problems; there will
+  be separate implementations for several models and providers. This chooses the paired-methods
+  alternative, **against** the session's and the fallback peer's recommendation (configured
+  callables). Draft declaration: P17 in the [embedding spec](../../specs/embedding.md).
+- Derived: the incompatible-pairing risk is resolved by construction (one object produces both
+  roles). The steps rule "abstract `__call__`" gets a named exception for `Embedder`, pending P17
+  approval. Numeric/truncation/batching questions continue as DF4 and DF5.

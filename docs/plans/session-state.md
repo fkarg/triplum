@@ -23,11 +23,14 @@ and the question files; then check `git log` against the state below.
   are in the spec. Implementation commit `3b2ba83` is pushed;
   [CI](https://github.com/fkarg/triplum/actions/runs/43051187809) and
   [Docs build/deploy](https://github.com/fkarg/triplum/actions/runs/43051187813) passed.
-- **Awaiting owner: DF1 query/passage encoding**,
-  [question and independent answer](questions/dense-fusion.md). No embedding contract or
-  implementation accepted. Run identity (BE6), native Postgres extensions and fusion remain
-  open. Recorded direction to showcase richer examples for every persona remains queued;
-  Viewer concept page waits until Viewers return.
+- **Awaiting owner (2026-11-27):** approval of the P17 `Embedder` draft (DF1 answered: paired
+  query/passage methods; [spec](../specs/embedding.md)), DF4/DF5
+  ([questions](questions/dense-fusion.md)), and scope of the requested showcase rebuild with
+  local LM Studio/Ollama models ([capture](../brainstorms/2026-10-12-benchmark-baseline.md)).
+  Showcase path proposed: P17 → one OpenAI-compatible local embedder adapter → DF2 vector index →
+  DF3 fusion → LQ1 LLM protocol and closed-book/BM25/oracle QA → example with metrics table.
+  Run identity (BE6) and native Postgres extensions remain open. Richer persona examples remain
+  queued; the Viewer concept page waits until Viewers return.
 - **Mutation-track items that touch this topic** (from [the pilot](mutation-pilot.md)): P13/P14
   survivors (`RetrievalHit` `frozen`, `==` → `is` on collection ids because tests pass the same
   UUID object, keyword-only `sources()` parameters, `@abstractmethod` on `sources()`), a
